@@ -14,7 +14,21 @@ extern ADC_HandleTypeDef hadc1;
 extern TIM_HandleTypeDef htim2;
 extern TIM_HandleTypeDef htim3;
 extern neopixel_t neopixel;
-
+static const neopixel_color_t RGB_COLOR_RED={
+    .green=0,
+    .red=100,
+    .blue=0
+};
+static const neopixel_color_t RGB_COLOR_GREEN={
+    .green=80,
+    .red=0,
+    .blue=0
+};
+static const neopixel_color_t RGB_COLOR_ORANGE={
+    .green=25,
+    .red=50,
+    .blue=0
+};
 
 typedef enum
 {
@@ -30,10 +44,11 @@ typedef enum
 }state_t;
 
 bool hasStateChanged(state_t* currentState, statePhase_t statePhase);
-void initSystems(void);
+void initSystems();
 
 void app_LTS_loop()
 {
+
     const double focalLength=50e-3;
     const double distanceLaserLense=60e-3;
     const double z0=0.45;
@@ -73,7 +88,7 @@ void app_LTS_loop()
             case IDLE:
                 if (hasStateChanged(&state,ENTRY))
                 {
-                    neopixel_set_color(&neopixel, 0, (neopixel_color_t){.green=25, .red=50, .blue=0}, true);
+                    neopixel_set_color(&neopixel, 0, RGB_COLOR_ORANGE, true);
                     buttonCounter=0;
                     SSD1306_Clear();
                     SSD1306_GotoXY(0,5);
@@ -120,7 +135,7 @@ void app_LTS_loop()
                     SSD1306_Puts(dpStr,&Font_11x18,SSD1306_COLOR_WHITE);
                     SSD1306_UpdateScreen();
 
-                    neopixel_set_color(&neopixel, 0, (neopixel_color_t){.green=80, .red=0, .blue=0}, true);
+                    neopixel_set_color(&neopixel, 0,RGB_COLOR_GREEN, true);
 
 
 
@@ -130,7 +145,7 @@ void app_LTS_loop()
                     SSD1306_GotoXY(0,30);
                     SSD1306_Puts((char*)"O.O.R.      ",&Font_11x18,SSD1306_COLOR_WHITE);
                     SSD1306_UpdateScreen();
-                    neopixel_set_color(&neopixel, 0, (neopixel_color_t){.green=0, .red=100, .blue=0}, true);
+                    neopixel_set_color(&neopixel, 0,RGB_COLOR_RED, true);
                 }
                 epc.sendPixData();
 
@@ -152,11 +167,11 @@ void app_LTS_loop()
                 distance=epc.plotonDisplay(measureAverage);
                 if (distance>=0.0)
                 {
-                    neopixel_set_color(&neopixel, 0, (neopixel_color_t){.green=80, .red=0, .blue=0}, true);
+                    neopixel_set_color(&neopixel, 0,RGB_COLOR_GREEN, true);
                 }
                 else
                 {
-                    neopixel_set_color(&neopixel, 0, (neopixel_color_t){.green=0, .red=100, .blue=0}, true);
+                    neopixel_set_color(&neopixel, 0, RGB_COLOR_RED, true);
                 }
 
                 break;
@@ -177,11 +192,11 @@ void app_LTS_loop()
                 distance=epc.getDistance(measureAverage);
                 if (distance>=0.0)
                 {
-                    neopixel_set_color(&neopixel, 0, (neopixel_color_t){.green=80, .red=0, .blue=0}, true);
+                    neopixel_set_color(&neopixel, 0,RGB_COLOR_GREEN, true);
                 }
                 else
                 {
-                    neopixel_set_color(&neopixel, 0, (neopixel_color_t){.green=0, .red=100, .blue=0}, true);
+                    neopixel_set_color(&neopixel, 0, RGB_COLOR_RED, true);
                 }
                 char buffer[40];
                 int len=std::snprintf(buffer,sizeof(buffer),"%.2f\r\n",distance);
@@ -210,7 +225,7 @@ void initSystems()
     HAL_TIM_Base_Start(&htim3);
 
     neopixel_init(&neopixel,&htim2,TIM_CHANNEL_1,1);
-    neopixel_set_color(&neopixel, 0, (neopixel_color_t){.green=0, .red=100, .blue=0}, true);
+    neopixel_set_color(&neopixel, 0,RGB_COLOR_RED, true);
     HAL_Delay(100);
 
     SSD1306_Init();
