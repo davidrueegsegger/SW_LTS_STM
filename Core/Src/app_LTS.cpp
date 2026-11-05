@@ -4,6 +4,7 @@
 #include "epc901.h"
 #include "ssd1306.h"
 #include <iostream>
+#include <cstddef>
 #include "keys.h"
 #include "neopixel.h"
 
@@ -14,20 +15,21 @@ extern ADC_HandleTypeDef hadc1;
 extern TIM_HandleTypeDef htim2;
 extern TIM_HandleTypeDef htim3;
 extern neopixel_t neopixel;
+static const double RGB_BRIGHTNESS=0.3;
 static const neopixel_color_t RGB_COLOR_RED={
-    .green=0,
-    .red=100,
-    .blue=0
+    .green=static_cast<uint8_t>(0*RGB_BRIGHTNESS),
+    .red=static_cast<uint8_t>(255*RGB_BRIGHTNESS),
+    .blue=static_cast<uint8_t>(0*RGB_BRIGHTNESS)
 };
 static const neopixel_color_t RGB_COLOR_GREEN={
-    .green=80,
-    .red=0,
-    .blue=0
+    .green=static_cast<uint8_t>(204*RGB_BRIGHTNESS),
+    .red=static_cast<uint8_t>(0*RGB_BRIGHTNESS),
+    .blue=static_cast<uint8_t>(0*RGB_BRIGHTNESS)
 };
 static const neopixel_color_t RGB_COLOR_ORANGE={
-    .green=25,
-    .red=50,
-    .blue=0
+    .green=static_cast<uint8_t>(64*RGB_BRIGHTNESS),
+    .red=static_cast<uint8_t>(127*RGB_BRIGHTNESS),
+    .blue=static_cast<uint8_t>(0*RGB_BRIGHTNESS)
 };
 
 typedef enum
