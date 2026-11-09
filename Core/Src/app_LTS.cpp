@@ -150,6 +150,7 @@ void app_LTS_loop()
                     neopixel_set_color(&neopixel, 0,RGB_COLOR_RED, true);
                 }
                 epc.sendPixData();
+                esp.sendDouble(distance);
 
 
                 break;
@@ -175,6 +176,7 @@ void app_LTS_loop()
                 {
                     neopixel_set_color(&neopixel, 0, RGB_COLOR_RED, true);
                 }
+                esp.sendDouble(distance);
 
                 break;
             case USB_ONLY:
@@ -201,11 +203,12 @@ void app_LTS_loop()
                     neopixel_set_color(&neopixel, 0, RGB_COLOR_RED, true);
                 }
                 char buffer[40];
-                int len=std::snprintf(buffer,sizeof(buffer),"%.2f\r\n",distance);
+                unsigned int len=std::snprintf(buffer,sizeof(buffer),"%.2f\r\n",distance);
                 if (len>0&&len<sizeof(buffer))
                 {
                     HAL_UART_Transmit(&huart2,reinterpret_cast<uint8_t*>(buffer),static_cast<uint16_t>(len),HAL_MAX_DELAY);
                 }
+                esp.sendDouble(distance);
 
                 break;
             }
