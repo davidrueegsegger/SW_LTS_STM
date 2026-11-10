@@ -9,7 +9,7 @@ class esp32
 {
 public:
     esp32(UART_HandleTypeDef *huart);
-    void sendDouble(double value);
+    void sendDouble(double value, uint8_t state);
 private:
 
     UART_HandleTypeDef *_huart;

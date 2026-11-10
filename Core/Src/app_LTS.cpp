@@ -110,7 +110,7 @@ void app_LTS_loop()
                         state=MEASURE;
                     }
                 }
-
+                esp.sendDouble(0.0,static_cast<uint8_t>(state));
 
 
                 break;
@@ -150,7 +150,7 @@ void app_LTS_loop()
                     neopixel_set_color(&neopixel, 0,RGB_COLOR_RED, true);
                 }
                 epc.sendPixData();
-                esp.sendDouble(distance);
+                esp.sendDouble(distance,static_cast<uint8_t>(state));
 
 
                 break;
@@ -168,6 +168,7 @@ void app_LTS_loop()
                     state=USB_ONLY;
                 }
                 distance=epc.plotonDisplay(measureAverage);
+                esp.sendDouble(distance,static_cast<uint8_t>(state));
                 if (distance>=0.0)
                 {
                     neopixel_set_color(&neopixel, 0,RGB_COLOR_GREEN, true);
@@ -176,7 +177,7 @@ void app_LTS_loop()
                 {
                     neopixel_set_color(&neopixel, 0, RGB_COLOR_RED, true);
                 }
-                esp.sendDouble(distance);
+
 
                 break;
             case USB_ONLY:
@@ -194,6 +195,7 @@ void app_LTS_loop()
                 }
 
                 distance=epc.getDistance(measureAverage);
+                esp.sendDouble(distance,static_cast<uint8_t>(state));
                 if (distance>=0.0)
                 {
                     neopixel_set_color(&neopixel, 0,RGB_COLOR_GREEN, true);
@@ -208,7 +210,7 @@ void app_LTS_loop()
                 {
                     HAL_UART_Transmit(&huart2,reinterpret_cast<uint8_t*>(buffer),static_cast<uint16_t>(len),HAL_MAX_DELAY);
                 }
-                esp.sendDouble(distance);
+
 
                 break;
             }
