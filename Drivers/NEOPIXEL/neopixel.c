@@ -13,7 +13,7 @@
 
 uint8_t neopixel_init(neopixel_t* neopixel, TIM_HandleTypeDef *htim, uint8_t channel, uint16_t num_leds) {
     if (num_leds == 0) {
-        printf("num_leds must be greater than 0");
+        //printf("num_leds must be greater than 0");
         return EXIT_FAILURE;
     }
     neopixel->htim = htim;
@@ -38,7 +38,7 @@ uint8_t neopixel_init(neopixel_t* neopixel, TIM_HandleTypeDef *htim, uint8_t cha
     neopixel->dma_buffer_length = num_leds * 24 + neopixel->timing.reset_pulse_length;
     neopixel->dma_buffer = (uint32_t*)malloc(sizeof(uint32_t) * neopixel->dma_buffer_length);
     if (neopixel->dma_buffer == NULL) {
-        printf("Unable to reserve memory for %u LEDs!", num_leds);
+        //printf("Unable to reserve memory for %u LEDs!", num_leds);
         return EXIT_FAILURE;
     }
 
@@ -73,7 +73,7 @@ static inline void wait_dma_idle(const neopixel_t* neopixel) {
 void neopixel_update(neopixel_t* neopixel) {
     if (neopixel->dma_active) return;
 
-    printf("DMA transfer started");
+    //printf("DMA transfer started");
     HAL_TIM_PWM_Start_DMA(neopixel->htim, neopixel->channel, neopixel->dma_buffer, neopixel->dma_buffer_length);
     neopixel->dma_active = true;
 }
@@ -82,7 +82,7 @@ void neopixel_update(neopixel_t* neopixel) {
 void neopixel_dma_finished(neopixel_t* neopixel, const TIM_HandleTypeDef *htim) {
     if (neopixel->htim != htim) return;
 
-    printf("DMA finished");
+    //printf("DMA finished");
     HAL_TIM_PWM_Stop_DMA(neopixel->htim, neopixel->channel);
     HAL_TIM_PWM_Stop(neopixel->htim, neopixel->channel);
     neopixel->dma_active = false;
@@ -101,13 +101,13 @@ void neopixel_write_color_to_buffer(const neopixel_t* neopixel, const uint16_t i
 
 uint8_t neopixel_set_color(neopixel_t* neopixel, const uint16_t index, const neopixel_color_t color, const bool update) {
     if (index >= neopixel->num_leds) {
-        printf("Index %u must be smaller than num_leds %u", index, neopixel->num_leds);
+        //printf("Index %u must be smaller than num_leds %u", index, neopixel->num_leds);
         return EXIT_FAILURE;
     }
 
     // Check if the buffer is allocated
     if (neopixel->dma_buffer == NULL) {
-        printf("Unable to execute operation. Neopixels must be initialised first!");
+        //printf("Unable to execute operation. Neopixels must be initialised first!");
         return EXIT_FAILURE;
     }
 
@@ -123,7 +123,7 @@ uint8_t neopixel_set_color(neopixel_t* neopixel, const uint16_t index, const neo
 
 uint8_t neopixel_fill(neopixel_t* neopixel, const neopixel_color_t color, const bool update) {
     if (neopixel->dma_buffer == NULL) {
-        printf("Unable to execute operation. Neopixels must be initialised first!");
+        //printf("Unable to execute operation. Neopixels must be initialised first!");
         return EXIT_FAILURE;
     }
 
