@@ -77,6 +77,7 @@ void Error_Handler(void);
 #define CLR_PIX_GPIO_Port GPIOB
 #define SWITCH_Pin GPIO_PIN_6
 #define SWITCH_GPIO_Port GPIOB
+#define SWITCH_EXTI_IRQn EXTI9_5_IRQn
 
 /* USER CODE BEGIN Private defines */
 

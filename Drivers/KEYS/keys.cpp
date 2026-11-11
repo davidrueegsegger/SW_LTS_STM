@@ -10,57 +10,64 @@ key::key(GPIO_TypeDef* GPIOx, uint16_t GPIOpin)
 {
     _port=GPIOx;
     _pin=GPIOpin;
-    printf("Key initialized\n\r");
-}
-void key::serviceKey()
-{
-    if (HAL_GPIO_ReadPin(_port,_pin)==GPIO_PIN_SET)
-    {
-        rawState=false;
-    }
-    else
-    {
-        rawState=true;
-    }
 
-    if (rawState!=lastRawState)
+}
+void key::init()
+{
+    stableState=(HAL_GPIO_ReadPin(_port,_pin)==GPIO_PIN_RESET);
+
+    lastInterruptTime=HAL_GetTick()-DEBOUNCETIME;
+}
+void key::interrupt()
+{
+    uint32_t now =HAL_GetTick();
+    if ((now-lastInterruptTime)<DEBOUNCETIME)
     {
-        lastRawState=rawState;
-        debounceCounter=0;
+        return;
     }
-    else if (debounceCounter<DEBOUNCETIME)
+    bool state=(HAL_GPIO_ReadPin(_port,_pin)==GPIO_PIN_RESET);
+    lastInterruptTime=now;
+
+    if (state!=stableState)
     {
-        debounceCounter++;
-        if (debounceCounter==DEBOUNCETIME&&stableState!=rawState)
+        if (state)
         {
-            stableState=rawState;
-        }
-    }
-    if (lastStableState!=stableState)
-    {
-        if (stableState==0)
-        {
-            triggered=0;//fallende Flanke
+            risingTriggered=true;
         }
         else
         {
-            triggered=1;//steigende flanke
+            fallingTriggered=true;
         }
     }
-    else
-    {
-        triggered=2;//keine flanke
-    }
-    lastStableState=stableState;
+}
+
+void key::serviceKey()
+{
 
 }
 bool key::hasTriggered(slope_t slope)
 {
-    if (((triggered==1)&&(slope==RISING))||((triggered==0)&&(slope==FALLING)))
+    uint32_t primask=__get_PRIMASK();
+    __disable_irq();
+
+    bool result=false;
+
+    if (slope==RISING&&risingTriggered)
     {
-        return true;
+        risingTriggered=false;
+        result=true;
     }
-    return false;
+    if (slope==FALLING&&fallingTriggered)
+    {
+        fallingTriggered=false;
+        result=true;
+
+    }
+    if (!primask)
+    {
+        __enable_irq();
+    }
+    return result;
 }
 bool key::isOn()
 {

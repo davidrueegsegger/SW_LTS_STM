@@ -15,6 +15,7 @@ extern ADC_HandleTypeDef hadc1;
 extern TIM_HandleTypeDef htim2;
 extern TIM_HandleTypeDef htim3;
 extern neopixel_t neopixel;
+static key button(SWITCH_GPIO_Port,SWITCH_Pin);
 static const double RGB_BRIGHTNESS=0.3;
 static const neopixel_color_t RGB_COLOR_RED={
     .green=static_cast<uint8_t>(0*RGB_BRIGHTNESS),
@@ -62,7 +63,7 @@ void app_LTS_loop()
 
     epc901 epc(&hi2c1,&huart2,&hadc1,LED_STM_GPIO_Port,LED_STM_Pin,focalLength,distanceLaserLense,z0);
     esp32 esp(&huart1);
-    key button(SWITCH_GPIO_Port,SWITCH_Pin);
+
 
     initSystems();
 
@@ -235,7 +236,7 @@ void initSystems()
     neopixel_init(&neopixel,&htim2,TIM_CHANNEL_1,1);
     neopixel_set_color(&neopixel, 0,RGB_COLOR_RED, true);
     HAL_Delay(100);
-
+    button.init();
     SSD1306_Init();
     SSD1306_Clear();
     SSD1306_GotoXY(0,5);
@@ -269,4 +270,11 @@ bool hasStateChanged(state_t* currentState, statePhase_t statePhase)
 }
 void HAL_TIM_PWM_PulseFinishedCallback(TIM_HandleTypeDef *htim) {
     neopixel_dma_finished(&neopixel, htim);
+}
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+    if (GPIO_Pin == SWITCH_Pin)
+    {
+        button.interrupt();
+    }
 }

@@ -208,7 +208,7 @@ void SSD1306_DrawBitmap(int16_t x, int16_t y, const unsigned char* bitmap, int16
 }
 void SSD1306_ShowQRCode(void)
 {
-	// Weißen Hintergrund mit 4-Modul-Rand zeichnen
+	// Weißen Hintergrund
 	for (int16_t y = 0; y < 64; y++)
 	{
 		for (int16_t x = 0; x < 64; x++)
