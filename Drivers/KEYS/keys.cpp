@@ -30,6 +30,7 @@ void key::interrupt()
 
     if (state!=stableState)
     {
+        stableState=state;
         if (state)
         {
             risingTriggered=true;

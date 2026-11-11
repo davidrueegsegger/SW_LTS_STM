@@ -106,7 +106,7 @@ void app_LTS_loop()
                     SSD1306_UpdateScreen();
 
                 }
-                if (button.hasTriggered(RISING))
+                if (button.hasTriggered(FALLING))
                 {
                     state=MEASURE;
 
@@ -126,7 +126,7 @@ void app_LTS_loop()
 
 
                 }
-                if (button.hasTriggered(RISING))
+                if (button.hasTriggered(FALLING))
                 {
                     state=PLOT;
                 }
@@ -165,7 +165,7 @@ void app_LTS_loop()
                     SSD1306_UpdateScreen();
 
                 }
-                if (button.hasTriggered(RISING))
+                if (button.hasTriggered(FALLING))
                 {
                     state=USB_ONLY;
                 }
@@ -191,7 +191,7 @@ void app_LTS_loop()
                     SSD1306_UpdateScreen();
 
                 }
-                if (button.hasTriggered(RISING))
+                if (button.hasTriggered(FALLING))
                 {
                     state=IDLE;
                 }
