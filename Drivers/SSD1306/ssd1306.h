@@ -302,6 +302,8 @@ void SSD1306_InvertDisplay (int i);
 
 void SSD1306_Clear (void);
 
+    //custom function to show qr code
+    void SSD1306_ShowQRCode(void);
 
 /* C++ detection */
 #ifdef __cplusplus

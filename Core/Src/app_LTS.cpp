@@ -58,7 +58,7 @@ void app_LTS_loop()
     char dpStr[15]={};
     const uint8_t measureAverage=3;
     state_t state=IDLE;
-    uint8_t buttonCounter=0;
+
 
     epc901 epc(&hi2c1,&huart2,&hadc1,LED_STM_GPIO_Port,LED_STM_Pin,focalLength,distanceLaserLense,z0);
     esp32 esp(&huart1);
@@ -91,29 +91,30 @@ void app_LTS_loop()
                 if (hasStateChanged(&state,ENTRY))
                 {
                     neopixel_set_color(&neopixel, 0, RGB_COLOR_ORANGE, true);
-                    buttonCounter=0;
+
                     SSD1306_Clear();
-                    SSD1306_GotoXY(0,5);
+                    SSD1306_GotoXY(68,5);
                     SSD1306_Puts((char*)"IDLE:",&Font_11x18,SSD1306_COLOR_WHITE);
-                    SSD1306_GotoXY(0,25);
-                    SSD1306_Puts((char*)"Press Button 2x to",&Font_7x10,SSD1306_COLOR_WHITE);
-                    SSD1306_GotoXY(0,37);
-                    SSD1306_Puts((char*)"start Measurement",&Font_7x10,SSD1306_COLOR_WHITE);
+                    SSD1306_GotoXY(68,25);
+                    SSD1306_Puts((char*)"Wifi on:",&Font_7x10,SSD1306_COLOR_WHITE);
+                    SSD1306_GotoXY(68,37);
+                    SSD1306_Puts((char*)"168.192",&Font_7x10,SSD1306_COLOR_WHITE);
+                    SSD1306_GotoXY(68,49);
+                    SSD1306_Puts((char*)".4.1",&Font_7x10,SSD1306_COLOR_WHITE);
+                    SSD1306_ShowQRCode();
                     SSD1306_UpdateScreen();
 
                 }
                 if (button.hasTriggered(RISING))
                 {
-                    buttonCounter++;
-                    if (buttonCounter==2)
-                    {
-                        state=MEASURE;
-                    }
+                    state=MEASURE;
+
                 }
                 esp.sendDouble(0.0,static_cast<uint8_t>(state));
 
 
                 break;
+
             case MEASURE:
                 if (hasStateChanged(&state,ENTRY))
                 {
