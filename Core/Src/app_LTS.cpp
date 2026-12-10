@@ -51,6 +51,7 @@ void initSystems();
 
 void app_LTS_loop()
 {
+  HAL_Delay(1500);
 
     const double focalLength=50e-3;
     const double distanceLaserLense=60e-3;
@@ -61,7 +62,7 @@ void app_LTS_loop()
     state_t state=IDLE;
 
 
-    epc901 epc(&hi2c1,&huart2,&hadc1,LED_STM_GPIO_Port,LED_STM_Pin,focalLength,distanceLaserLense,z0);
+    epc901 epc(&hi2c1,&huart1,&hadc1,LED_STM_GPIO_Port,LED_STM_Pin,focalLength,distanceLaserLense,z0);
     esp32 esp(&huart1);
 
 
@@ -111,7 +112,7 @@ void app_LTS_loop()
                     state=MEASURE;
 
                 }
-                esp.sendDouble(0.0,static_cast<uint8_t>(state));
+                //esp.sendDouble(0.0,static_cast<uint8_t>(state));
 
 
                 break;

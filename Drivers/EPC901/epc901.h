@@ -53,7 +53,7 @@ private:
     I2C_HandleTypeDef *_hi2c;
     UART_HandleTypeDef *_huart;
     ADC_HandleTypeDef *_hadc;
-    std::array<uint16_t,NUM_OF_PIX> _aquisitionData;
+    std::array<uint16_t,NUM_OF_PIX> _aquisitionData{};
     double _distance=0.0;
     double _f;
     double _D;
